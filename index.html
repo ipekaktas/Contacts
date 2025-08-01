@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Sakire Ipek Demircan Aktas">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacts</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Great Vibes', cursive;
+      background-color: #fef4f4;
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #2a7ae2;
+      margin-bottom: 20px;
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 60%;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      font-size: 1.5rem;
+    }
+
+    th {
+      background-color: #2a7ae2;
+      color: white;
+    }
+
+    #result {
+      margin-top: 40px;
+      font-size: 2rem;
+    }
+
+    #result p {
+      margin: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Contacts List</h1>
+
+  <table id="contactTable">
+    <thead>
+      <tr>
+        <th>Slot #</th>
+        <th>Name</th>
+      </tr>
+    </thead>
+    <tbody id="contactBody">
+      
+    </tbody>
+  </table>
+
+  <div id="result"></div>
+
+  <script>
+    
+    const contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+    const contactBody = document.getElementById("contactBody");
+    const resultDiv = document.getElementById("result");
+
+    let showList, keepGoing, input, slot, contactList, message, error, again;
+
+    
+    contacts.forEach((name, index) => {
+      const row = document.createElement("tr");
+
+      const slotCell = document.createElement("td");
+      slotCell.textContent = index;
+
+      const nameCell = document.createElement("td");
+      nameCell.textContent = name;
+
+      row.appendChild(slotCell);
+      row.appendChild(nameCell);
+      contactBody.appendChild(row);
+    });
+
+    // Ask if user wants to see the list
+    showList = prompt("Would you like to see the Contacts list? (yes or no)").toLowerCase();
+
+    if (showList === "yes") {
+      document.getElementById("contactTable").style.display = "table";
+      keepGoing = true;
+
+      while (keepGoing) {
+        // Build contact list for display in prompt
+        contactList = "Hello! Here is the full list of contacts:\n\nSlot #   Name\n-------------------\n";
+        contacts.forEach((name, index) => {
+          contactList += index + "        " + name + "\n";
+        });
+
+        input = prompt(contactList + "\nPlease enter the Slot Number of the contact you'd like to see:");
+
+        // Handle cancel or empty input
+        if (input === null || input.trim() === "") {
+          alert("No input received. Please try again.");
+          resultDiv.innerHTML += `<p style="color: red;">No input received. Please try again.</p>`;
+          continue;
+        }
+
+        slot = Number(input);
+
+        if (!isNaN(slot) && slot >= 0 && slot < contacts.length) {
+          message = "You selected " + contacts[slot] + ".";
+          alert(message);
+          resultDiv.innerHTML += `<p>${message}</p>`;
+        } else {
+          error = "That slot does not exist. Please try again.";
+          alert(error);
+          resultDiv.innerHTML += `<p style="color: red;">${error}</p>`;
+        }
+
+        again = prompt("Would you like to select another name? Please enter yes or no:").toLowerCase();
+        if (again !== "yes") {
+          keepGoing = false;
+        }
+      }
+    } else {
+      alert("Maybe next time!");
+      resultDiv.innerHTML = `<p>Maybe next time!</p>`;
+    }
+  </script>
+</body>
+</html>
